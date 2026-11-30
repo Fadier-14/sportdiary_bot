@@ -841,9 +841,11 @@ SendPass();
 
         for (let i = 1; i <= kolvo; i++) {
             const button = document.createElement("button")
+            const dayStr = String(i).padStart(2, "0")
+            const monthStr = String(mounth_num).padStart(2, "0")
             button.textContent = i
             button.className = "day-btn";
-            button.id = year + "-" + mounth_num + "-" + i
+            button.id = year + "-" + monthStr + "-" + dayStr
             const dot = document.createElement("span")
             dot.className = "dot";
             button.append(dot)
