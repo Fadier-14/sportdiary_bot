@@ -621,7 +621,8 @@ document.getElementById("change_treing").onclick = async function change_treing(
         
         if (tg) {
             tg.ready();
-            tr_show()
+            tr_show();
+            tr_completed_show()
 
 
         }
@@ -892,6 +893,7 @@ SendPass();
             
             updateMounth()
             tr_show()
+            tr_completed_show()
         }
         document.getElementById("mounth_left").onclick = function() {
             if (mounth_num === 1) {
@@ -904,6 +906,7 @@ SendPass();
 
             updateMounth()
             tr_show()
+            tr_completed_show()
             
         }
         updateMounth()
