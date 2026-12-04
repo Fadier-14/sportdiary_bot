@@ -396,7 +396,7 @@
     transform: scaleX(1);
 }
 .treing_completed_on_day.completed {
-    background: rgba(74, 222, 128, 0.45
+    background: rgba(74, 222, 128, 0.5
 
 
 
@@ -405,8 +405,14 @@
 }
 
 .treing_completed_on_day.skipped {
-    background: rgba(255, 69, 69, 0.45);
+    background: rgba(255, 69, 69, 0.6);
     border-radius: 16px;
+}
+.status-text.completed {
+    color: #4ade8098;
+}
+.status-text.skipped {
+    color: red;
 }
     </style>
     
@@ -573,15 +579,24 @@
         span_completed_2.textContent = "Название:" + " " + data3.traing_completed_info[i2].name
         const span_completed_3 = document.createElement("span")
         span_completed_3.textContent = "Время:" + " " + data3.traing_completed_info[i2].time
+        const span_completed_4 = document.createElement("span")
+            span_completed_4.className = "status-text"
         if (data3.traing_completed_info[i2].status == "completed") {
             treing_completed.classList.add("completed")
+            
+            span_completed_4.classList.add("completed")
+            span_completed_4.textContent = "Выполнена"
         }
         if (data3.traing_completed_info[i2].status == "skipped") {
             treing_completed.classList.add("skipped")
+            
+            span_completed_4.classList.add("skipped")
+            span_completed_4.textContent = "Пропущена"
         }
         treing_completed.append(span_completed)
         treing_completed.append(span_completed_2)
         treing_completed.append(span_completed_3)
+        treing_completed.append(span_completed_4)
         traing_list.append(treing_completed)
         }
 
