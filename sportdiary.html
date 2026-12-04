@@ -364,6 +364,37 @@
 #delete_treing {
     color: #ff453a;
 }
+.day-btn::after,
+.day-btn::before {
+    content: "";
+    position: absolute;
+    left: 18%;
+    width: 64%;
+    height: 3.5px;
+    border-radius: 3px;
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+}
+
+
+.day-btn.show_completed::after {
+    bottom: 6px;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.45);
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+
+.day-btn.show_skipped::before {
+    top: 6px;
+    background: #f87171;
+    box-shadow: 0 0 8px rgba(248, 113, 113, 0.45);
+    opacity: 1;
+    transform: scaleX(1);
+}
     </style>
     
 </head>
@@ -591,10 +622,10 @@ document.getElementById("delete_treing").onclick = async function delete_treing(
                     const tr_completed_id = document.getElementById(tr_completed_ids[i].data)
                     if (tr_completed_id) {
                         if (tr_completed_ids[i].status == "completed") {
-                            tr_completed_id.textContent = tr_completed_id.textContent + "✓"
+                            tr_completed_id.classList.add("show_completed")
                         }
                         if (tr_completed_ids[i].status == "skipped") {
-                            tr_completed_id.textContent = tr_completed_ids.textContent + "✕"
+                            tr_completed_id.classList.add("show_skipped")
                         }
                     }
                 }
