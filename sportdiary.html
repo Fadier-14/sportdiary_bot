@@ -395,6 +395,15 @@
     opacity: 1;
     transform: scaleX(1);
 }
+.treing_completed_on_day.completed {
+    background: rgba(74, 222, 128, 0.12);
+    border-radius: 16px;
+}
+
+.treing_completed_on_day.skipped {
+    background: rgba(248, 113, 113, 0.12);
+    border-radius: 16px;
+}
     </style>
     
 </head>
@@ -551,7 +560,26 @@
         treing.append(span4)
         traing_list.append(treing)
         }
-        
+        for (let i2 = 0; i2 < data3.traing_completed_info.length; i2++) {
+            const treing_completed = document.createElement("div")
+            treing_completed.className = "treing_completed_on_day"
+        const span_completed = document.createElement("span")
+        span_completed.textContent = "Тип тренировки:" + " " + data3.traing_completed_info[i2].type
+        const span_completed_2 = document.createElement("span")
+        span_completed_2.textContent = "Название:" + " " + data3.traing_completed_info[i2].name
+        const span_completed_3 = document.createElement("span")
+        span_completed_3.textContent = "Время:" + " " + data3.traing_completed_info[i2].time
+        if (data3.traing_completed_info[i2].status == "completed") {
+            treing_completed.classList.add("completed")
+        }
+        if (data3.traing_completed_info[i2].status == "skipped") {
+            treing_completed.classList.add("skipped")
+        }
+        treing_completed.append(span_completed)
+        treing_completed.append(span_completed_2)
+        treing_completed.append(span_completed_3)
+        traing_list.append(treing_completed)
+        }
 
     }
 }
