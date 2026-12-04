@@ -302,6 +302,7 @@
 #add_treing:active {
     background: #6d28d9;
 }
+
 #traing_list {
     display: flex;
     flex-direction: column;
@@ -318,6 +319,14 @@
     gap: 6px;
 }
 
+#traing_list > .treing_completed_on_day.completed {
+    background: rgba(74, 222, 128, 0.18);
+}
+
+#traing_list > .treing_completed_on_day.skipped {
+    background: rgba(255, 69, 69, 0.18);
+}
+
 #traing_list span {
     font-size: 14px;
     color: #e5e5ea;
@@ -329,6 +338,15 @@
     color: #a78bfa;
     font-size: 15px;
 }
+
+#traing_list .status-text.completed {
+    color: #4ade80;
+}
+
+#traing_list .status-text.skipped {
+    color: #ff453a;
+}
+
 .change {
     display: none;
     position: absolute;
@@ -364,6 +382,7 @@
 #delete_treing {
     color: #ff453a;
 }
+
 .day-btn::after,
 .day-btn::before {
     content: "";
@@ -378,7 +397,6 @@
     pointer-events: none;
 }
 
-
 .day-btn.show_completed::after {
     bottom: 6px;
     background: #4ade80;
@@ -387,32 +405,12 @@
     transform: scaleX(1);
 }
 
-
 .day-btn.show_skipped::before {
     top: 6px;
     background: #f87171;
     box-shadow: 0 0 8px rgba(248, 113, 113, 0.45);
     opacity: 1;
     transform: scaleX(1);
-}
-.treing_completed_on_day.completed {
-    background: rgba(74, 222, 128, 0.5
-
-
-
-    );
-    border-radius: 16px;
-}
-
-.treing_completed_on_day.skipped {
-    background: rgba(255, 69, 69, 0.6);
-    border-radius: 16px;
-}
-.status-text.completed {
-    color: #4ade8098;
-}
-.status-text.skipped {
-    color: red;
 }
     </style>
     
