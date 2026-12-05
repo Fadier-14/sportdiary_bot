@@ -704,7 +704,7 @@
         const treing_completed_today = treing_completed.cloneNode(true)
         treing_list_today.append(treing_completed_today)
         }
-        document.getElementById("streak").textContent = "Текущая серия без пропусков:" + (data3.user_inf[0]?.streak || 0) + "🔥"
+        document.getElementById("streak").textContent = "Текущая серия без пропусков:" + " " +(data3.user_inf[0]?.streak || 0) + " " +"🔥"
     }
 }
 const treing_on_day = document.getElementById("traing_list")
