@@ -491,6 +491,23 @@
 #treing_list_today > .treing_completed_on_day.skipped::before {
     background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.5), transparent);
 }
+#streak {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2c1a4a 0%, #1c1c1e 100%);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e9d5ff;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 16px rgba(109, 40, 217, 0.15);
+    text-align: center;
+}
     </style>
     
 </head>
@@ -499,8 +516,10 @@
     <div id="zag">
         <h1>Привет!</h1>
         <h2>Готов к очередной тренировке?</h2>
+
     </div>
     <div class="t_w">
+        <span id="streak"></span>
         <span>📅 Сегодняшние тренировки</span>
         <div id="treing_list_today">
 
@@ -685,7 +704,7 @@
         const treing_completed_today = treing_completed.cloneNode(true)
         treing_list_today.append(treing_completed_today)
         }
-
+        document.getElementById("streak").textContent = "Текущая серия без пропусков:" + (data3.user_inf[0]?.streak || 0) + "🔥"
     }
 }
 const treing_on_day = document.getElementById("traing_list")
