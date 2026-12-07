@@ -547,7 +547,14 @@
         </div>
     </div>
     <div class="display_stat" id="display_stat1">
-
+        <div class="stat_of_treings">
+            <span id="zag_stat_of_treings">Статистика тренировок:</span>
+            <span id="streak_stat"></span>
+            <span id="max_streak_stat"></span>
+            <span id="total_tering"></span>
+            <span id="total_completed"></span>
+            <span id="total_skipped"></span>
+        </div>
     </div>
     <div class="display_prof" id="display_prof1">
 
@@ -673,6 +680,12 @@
         const treingToday = treing.cloneNode(true)
         treing_list_today.append(treingToday)
         }
+        document.getElementById("streak_stat").textContent = "Текущая серия без пропусков:" + " " +(data3.user_inf[0]?.streak || 0) + " " +"🔥"
+        document.getElementById("max_streak_stat").textContent = "Максимальный страйк:" + " " + (data3.user_inf[0]?.max_streak || 0) + " " + "🔥"
+        document.getElementById("total_tering").textContent = "Всего запланированных тренировок:" + " " + (data3.user_inf[0]?.total_treing || 0)
+        document.getElementById("total_completed").textContent = "Выполненных тренировок:" + " " + (data3.user_inf[0]?.total_completed || 0)
+        document.getElementById("total_skipped").textContent = "Пропущенных тренировок:" + " " + (data3.user_inf[0]?.total_skipped || 0)
+        
         for (let i2 = 0; i2 < data3.traing_completed_info.length; i2++) {
             const treing_completed = document.createElement("div")
             treing_completed.className = "treing_completed_on_day"
