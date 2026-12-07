@@ -516,6 +516,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    padding: 24px 16px;
 }
 
 #zag_stat_of_treings {
@@ -527,33 +528,46 @@
 }
 
 .stat_of_treings > span:not(#zag_stat_of_treings) {
-    background: #1c1c1e;
+    background: linear-gradient(145deg, #1c1c1e 0%, #161618 100%);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 16px;
     padding: 16px 18px;
     font-size: 15px;
     font-weight: 500;
     color: #e5e5ea;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat_of_treings > span:not(#zag_stat_of_treings)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.35), transparent);
 }
 
 #streak_stat {
-    color: #e9d5ff;
-    border-color: rgba(167, 139, 250, 0.2);
+    color: #e9d5ff !important;
+    border-color: rgba(167, 139, 250, 0.2) !important;
 }
 
 #max_streak_stat {
-    color: #fde68a;
-    border-color: rgba(253, 230, 138, 0.2);
+    color: #fde68a !important;
+    border-color: rgba(253, 230, 138, 0.2) !important;
 }
 
 #total_completed {
-    color: #86efac;
-    border-color: rgba(134, 239, 172, 0.2);
+    color: #86efac !important;
+    border-color: rgba(134, 239, 172, 0.2) !important;
 }
 
 #total_skipped {
-    color: #fca5a5;
-    border-color: rgba(252, 165, 165, 0.2);
+    color: #fca5a5 !important;
+    border-color: rgba(252, 165, 165, 0.2) !important;
 }
 
 
