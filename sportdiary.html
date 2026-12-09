@@ -569,7 +569,24 @@
     color: #fca5a5 !important;
     border-color: rgba(252, 165, 165, 0.2) !important;
 }
+.edit_exercises,
+#upr_list div {
+    background: #2c2c2e;
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #e5e5ea;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
 
+.edit_exercises:active,
+#upr_list div:active {
+    background: #3a3a3c;
+    border-color: #a78bfa;
+}
 
     </style>
     
@@ -671,6 +688,10 @@
             <select id="povtor">
 
             </select>
+            <span>Желаемый вес в кг:</span>
+            <select id="weight_desired">
+
+            </select>
             <button id="add_u">Добавить</button>
         </div>
     </div>
@@ -682,6 +703,7 @@
     
     <script>
         let currentDayTrainings = []
+        let currentDayTrainings_exercise = []
         let isediting = false
         const modal_add_treing = document.querySelector(".modal_add_treing")
         const modal = document.querySelector(".modal")
@@ -731,7 +753,15 @@
         const span3 = document.createElement("span")
         span3.textContent = "Время:" + " " + data3.traing_info[i].time
         const span4 = document.createElement("span")
-        span4.textContent = "Упражнения:" + " " + data3.traing_info[i].exercise
+        span4.textContent = "Упражнения:"
+        for (let i3 = 0; i3 < data3.exercises_inf.length; i3++) {
+            if (data3.traing_info[i].id_treing == data3.exercises_inf[i3].id_training) {
+                const span5 = document.createElement("span")
+                span5.textContent = data3.exercises_inf[i3].name + " " + data3.exercises_inf[i3].sets + "x" + data3.exercises_inf[i3].reps + "Желаемый вес:" + data3.exercises_inf[i3].weight_desired
+                treing.append(span5)
+                currentDayTrainings_exercise = data3.exercises_inf
+            }}
+        
         const id_treing = data3.traing_info[i].id_treing
         treing.dataset.id = id_treing
         
@@ -759,18 +789,30 @@
         const span_completed_3 = document.createElement("span")
         span_completed_3.textContent = "Время:" + " " + data3.traing_completed_info[i2].time
         const span_completed_4 = document.createElement("span")
-            span_completed_4.className = "status-text"
+        span_completed_4.className = "status-text"
         if (data3.traing_completed_info[i2].status == "completed") {
             treing_completed.classList.add("completed")
             
             span_completed_4.classList.add("completed")
             span_completed_4.textContent = "Выполнена"
+            for (let i3 = 0; i3 < data3.exercises_inf.length; i3++) {
+            if (data3.traing_completed_info[i2].id_treing == data3.exercises_inf[i3].id_training) {
+                const span_completed_5 = document.createElement("span")
+                span_completed_5.textContent = data3.exercises_inf[i3].name + " " + data3.exercises_inf[i3].sets + "x" + data3.exercises_inf[i3].reps + "Желаемый вес:" + data3.exercises_inf[i3].weight_fact
+                treing_completed.append(span_completed_5)
+            }}
         }
         if (data3.traing_completed_info[i2].status == "skipped") {
             treing_completed.classList.add("skipped")
             
             span_completed_4.classList.add("skipped")
             span_completed_4.textContent = "Пропущена"
+            for (let i3 = 0; i3 < data3.exercises_inf.length; i3++) {
+            if (data3.traing_completed_info[i2].id_treing == data3.exercises_inf[i3].id_training) {
+                const span_completed_5 = document.createElement("span")
+                span_completed_5.textContent = data3.exercises_inf[i3].name + " " + data3.exercises_inf[i3].sets + "x" + data3.exercises_inf[i3].reps + "Желаемый вес:" + data3.exercises_inf[i3].weight_desired
+                treing_completed.append(span_completed_5)
+            }}
         }
         treing_completed.append(span_completed)
         treing_completed.append(span_completed_2)
@@ -863,7 +905,7 @@ document.getElementById("change_treing").onclick = async function change_treing(
     if (!tg || !tg.initData) return;
     isediting = true
     const training = currentDayTrainings.find(t => t.id_treing == selectedTrainingId)
-
+    const training_exercise = currentDayTrainings_exercise.filter(t => t.id_training == selectedTrainingId)
 
     changeMenu.classList.remove("show");
     modal_add_treing.classList.add("show");
@@ -873,10 +915,34 @@ document.getElementById("change_treing").onclick = async function change_treing(
         document.getElementById("type_tr").value = training.type
         document.getElementById("name_tr").value = training.name
         document.getElementById("time_tr").value = training.time
-        document.getElementById("upr_list").innerHTML = "<div>" + training.exercise + "</div>"
+        document.getElementById("upr_list").innerHTML = ""
+        for (i = 0; i < training_exercise.length; i++) {
+            const edit_exercise = document.createElement("div")
+            edit_exercise.className = "edit_exercises"
+            const ex = training_exercise[i]
+            edit_exercise.textContent = ex.name + " " + ex.sets + "x" + ex.reps + ex.weight_desired
+            
+            edit_exercise.dataset.name = ex.name
+            edit_exercise.dataset.sets = ex.sets
+            edit_exercise.dataset.reps = ex.reps
+            edit_exercise.dataset.weight_desired = ex.weight_desired
+
+            document.getElementById("upr_list").append(edit_exercise)
+        }
+        
     }
 
 }
+document.getElementById("upr_list").addEventListener("click", function(event) {
+            const exercise_tap = event.target.closest(".edit_exercises")
+            if (!exercise_tap) return
+            window.editingExercise = exercise_tap
+            document.getElementById("add_uprach").classList.add("show")
+            document.getElementById("upr_name").value = exercise_tap.dataset.name
+            document.getElementById("podhod").value = exercise_tap.dataset.sets
+            document.getElementById("povtor").value = exercise_tap.dataset.reps
+            document.getElementById("weight_desired").value = exercise_tap.dataset.weight_desired
+})
         
         if (tg) {
             tg.ready();
@@ -905,19 +971,43 @@ document.getElementById("change_treing").onclick = async function change_treing(
             povtor_select.append(povtor_option)
 
         }
+        for (o = 1; o <=100; o++) {
+            const weight_desired_select = document.getElementById("weight_desired")
+            const weight_desired_option = document.createElement("option")
+            weight_desired_option.textContent = 0
+            weight_desired_select.append(weight_desired_option)
+        }
         document.getElementById("add_u").onclick = function() {
             const upr_list = document.getElementById("upr_list")
             const name = document.getElementById("upr_name").value
             const sets = document.getElementById("podhod").value
             const reps = document.getElementById("povtor").value
-
+            const weight_desired = document.getElementById("weight_desired").value
+            
             if (!name) return;
+            if (window.editingExercise) {
+                const div = window.editingExercise
+                div.dataset.name = name
+                div.dataset.reps = reps
+                div.dataset.sets = sets
+                div.dataset.weight_desired = weight_desired
+                div.textContent = name + "-" + sets + "x" + reps
 
+                window.editingExercise = null
+            }
+            else {
             const list = document.createElement("div")
+            list.className = "edit_exercises"
+            list.dataset.name = name
+            list.dataset.sets = sets
+            list.dataset.reps = reps
+            list.dataset.weight_desired = weight_desired
             list.textContent = name + "-" + sets + "x" + reps
             document.getElementById("upr_list").append(list)
+            }
             document.getElementById("upr_name").value = ""
             document.getElementById("add_uprach").classList.remove("show")
+            
 
         }
         function name_tr_select() {
@@ -969,8 +1059,18 @@ document.getElementById("change_treing").onclick = async function change_treing(
             const name_train = document.getElementById("name_tr").value
             const time_train = document.getElementById("time_tr").value
             const date_train = id_day
-            const exercises_train = document.getElementById("upr_list").innerText
-            
+            const exercises_train = []
+            const list_upr = document.getElementById("upr_list")
+            const exerciseDivs = document.querySelectorAll("#upr_list div")
+            exerciseDivs.forEach(div => {
+                const exercise = {
+                    "name": div.dataset.name,
+                    "sets": div.dataset.sets,
+                    "reps": div.dataset.reps,
+                    "weight_desired": div.dataset.weight_desired
+                };
+                exercises_train.push(exercise)
+            })
             
             async function SendPass() {
                 
@@ -1014,6 +1114,9 @@ if (isediting) {
 
         modal_add_treing.classList.remove("show");
         day_btn_inf(id_day)
+        updateMounth()
+        tr_show()
+        tr_completed_show()
     }
     }
 }
