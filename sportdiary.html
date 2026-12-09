@@ -818,6 +818,10 @@
         span3.textContent = "Время:" + " " + data3.traing_info[i].time
         const span4 = document.createElement("span")
         span4.textContent = "Упражнения:"
+        treing.append(span)
+        treing.append(span2)
+        treing.append(span3)
+        treing.append(span4)
         for (let i3 = 0; i3 < data3.exercises_inf.length; i3++) {
             if (data3.traing_info[i].id_treing == data3.exercises_inf[i3].id_training) {
                 const span5 = document.createElement("span")
@@ -829,10 +833,7 @@
         const id_treing = data3.traing_info[i].id_treing
         treing.dataset.id = id_treing
         
-        treing.append(span)
-        treing.append(span2)
-        treing.append(span3)
-        treing.append(span4)
+        
         traing_list.append(treing)
         const treingToday = treing.cloneNode(true)
         treing_list_today.append(treingToday)
