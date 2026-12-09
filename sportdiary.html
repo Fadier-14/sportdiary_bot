@@ -604,6 +604,41 @@
 #cancel_add_upr:active {
     background: #3a3a3c;
 }
+.change_menu_exercise {
+    display: none;
+    position: absolute;
+    background: #2c2c2e;
+    border-radius: 16px;
+    padding: 8px;
+    gap: 6px;
+    z-index: 2000;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    flex-direction: column;
+    min-width: 140px;
+}
+
+.change_menu_exercise.show {
+    display: flex;
+}
+
+.change_menu_exercise button {
+    background: #3a3a3c;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.change_menu_exercise button:active {
+    background: #48484a;
+}
+
+#delete_exercise {
+    color: #ff453a;
+}
 
     </style>
     
@@ -718,8 +753,14 @@
         <button id="change_treing">Изменить</button>
         <button id="cancellation">Отмена</button>
     </div>
+    <div id="change_menu_exercise" class="change_menu_exercise">
+        <button id="delete_exercise">Удалить</button>
+        <button id="change_exercise">Изменить</button>
+        <button id="cancellation_exercise">Отмена</button>
+    </div>
     
     <script>
+        let selectedExercise = null
         document.getElementById("cancel_add_upr").onclick = function() {
         document.getElementById("add_uprach").classList.remove("show")
         window.editingExercise = null
@@ -949,6 +990,7 @@ document.getElementById("change_treing").onclick = async function change_treing(
             edit_exercise.dataset.sets = ex.sets
             edit_exercise.dataset.reps = ex.reps
             edit_exercise.dataset.weight_desired = ex.weight_desired
+            edit_exercise.dataset.id = ex.id
 
             document.getElementById("upr_list").append(edit_exercise)
         }
@@ -956,16 +998,61 @@ document.getElementById("change_treing").onclick = async function change_treing(
     }
 
 }
+
 document.getElementById("upr_list").addEventListener("click", function(event) {
             const exercise_tap = event.target.closest(".edit_exercises")
-            if (!exercise_tap) return
-            window.editingExercise = exercise_tap
-            document.getElementById("add_uprach").classList.add("show")
-            document.getElementById("upr_name").value = exercise_tap.dataset.name
-            document.getElementById("podhod").value = exercise_tap.dataset.sets
-            document.getElementById("povtor").value = exercise_tap.dataset.reps
-            document.getElementById("weight_desired").value = exercise_tap.dataset.weight_desired
+
+            const changeMenu_2 = document.getElementById("change_menu_exercise")   
+            const rect2 = exercise_tap.getBoundingClientRect()
+            selectedExercise = exercise_tap
+            changeMenu_2.style.top = (rect2.top + rect2.height / 2 - 40) + "px";
+            changeMenu_2.style.left = (rect2.left + rect2.width / 2 - 70) + "px";
+
+         changeMenu_2.classList.add("show")
 })
+document.getElementById("delete_exercise").onclick = async function () {
+    if (!selectedExercise) return
+    const changeMenu_2 = document.getElementById("change_menu_exercise")   
+    changeMenu_2.classList.remove("show")
+    if (!isediting) {
+        selectedExercise.remove()
+        selectedExercise = null;
+        return
+        
+    }
+    if (isediting) {
+        const res7 = await fetch(API + "/delete_exercise", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({initData: tg.initData,
+            exercise_id: selectedExercise.dataset.id
+            })
+            
+        })
+        const data7 = await res7.json();
+        if (data7.ok) {
+            selectedExercise.remove()
+            selectedExercise = null;
+        }
+    }
+}
+document.getElementById("change_exercise").onclick = async function () {
+    if (!selectedExercise) return
+    const changeMenu_2 = document.getElementById("change_menu_exercise")   
+    changeMenu_2.classList.remove("show")
+    
+        document.getElementById("add_uprach").classList.add("show")
+        document.getElementById("upr_name").value = selectedExercise.dataset.name
+        document.getElementById("podhod").value = selectedExercise.dataset.sets
+        document.getElementById("povtor").value = selectedExercise.dataset.reps
+        document.getElementById("weight_desired").value = selectedExercise.dataset.weight_desired
+        document.getElementById("add_u").textContent = "Изменить"
+        window.editingExercise = selectedExercise
+    }
+    
+document.getElementById("cancellation_exercise").onclick = function () {
+    document.getElementById("change_menu_exercise").classList.remove("show")
+}
         
         if (tg) {
             tg.ready();
@@ -979,6 +1066,7 @@ document.getElementById("upr_list").addEventListener("click", function(event) {
         }
         document.getElementById("add_upr").onclick = function() {
             document.getElementById("add_uprach").classList.add("show")
+            document.getElementById("add_u").textContent = "Добавить"
         }
         for (o = 1; o <= 100; o++) {
             const podhod_select = document.getElementById("podhod")
@@ -1000,39 +1088,54 @@ document.getElementById("upr_list").addEventListener("click", function(event) {
             weight_desired_option.textContent = o
             weight_desired_select.append(weight_desired_option)
         }
-        document.getElementById("add_u").onclick = function() {
-            const upr_list = document.getElementById("upr_list")
+        document.getElementById("add_u").onclick = async function() {
             const name = document.getElementById("upr_name").value
-            const sets = document.getElementById("podhod").value
-            const reps = document.getElementById("povtor").value
-            const weight_desired = document.getElementById("weight_desired").value
-            
-            if (!name) return;
-            if (window.editingExercise) {
-                const div = window.editingExercise
-                div.dataset.name = name
-                div.dataset.reps = reps
-                div.dataset.sets = sets
-                div.dataset.weight_desired = weight_desired
-                div.textContent = name + "-" + sets + "x" + reps
+    const sets = document.getElementById("podhod").value
+    const reps = document.getElementById("povtor").value
+    const weight_desired = document.getElementById("weight_desired").value
+    
+    if (!name) return;
 
-                window.editingExercise = null
-            }
-            else {
-            const list = document.createElement("div")
-            list.className = "edit_exercises"
-            list.dataset.name = name
-            list.dataset.sets = sets
-            list.dataset.reps = reps
-            list.dataset.weight_desired = weight_desired
-            list.textContent = name + "-" + sets + "x" + reps
-            document.getElementById("upr_list").append(list)
-            }
-            document.getElementById("upr_name").value = ""
-            document.getElementById("add_uprach").classList.remove("show")
-            
+    if (window.editingExercise) {
+        const div = window.editingExercise
+        div.dataset.name = name
+        div.dataset.sets = sets
+        div.dataset.reps = reps
+        div.dataset.weight_desired = weight_desired
+        div.textContent = name + "-" + sets + "x" + reps
 
+        if (isediting && div.dataset.id) {
+            await fetch(API + "/change_exercise", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    initData: tg.initData,
+                    exercise_id: div.dataset.id,
+                    name: name,
+                    sets: sets,
+                    reps: reps,
+                    weight_desired: weight_desired
+                })
+            });
         }
+
+        window.editingExercise = null
+    } else {
+        const list = document.createElement("div")
+        list.className = "edit_exercises"
+        list.dataset.name = name
+        list.dataset.sets = sets
+        list.dataset.reps = reps
+        list.dataset.weight_desired = weight_desired
+        list.textContent = name + "-" + sets + "x" + reps
+        document.getElementById("upr_list").append(list)
+    }
+
+    document.getElementById("upr_name").value = ""
+    document.getElementById("add_uprach").classList.remove("show")
+}
+
+        
         function name_tr_select() {
             const selected = document.getElementById("type_tr").value;
             const nameSelect = document.getElementById("name_tr")
