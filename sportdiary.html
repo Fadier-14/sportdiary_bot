@@ -588,6 +588,23 @@
     border-color: #a78bfa;
 }
 
+#cancel_add_upr {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #2c2c2e;
+    color: white;
+    margin-top: 8px;
+}
+
+#cancel_add_upr:active {
+    background: #3a3a3c;
+}
+
     </style>
     
 </head>
@@ -693,6 +710,7 @@
 
             </select>
             <button id="add_u">Добавить</button>
+            <button id="cancel_add_upr">Отмена</button>
         </div>
     </div>
     <div id="change" class="change">
@@ -702,6 +720,10 @@
     </div>
     
     <script>
+        document.getElementById("cancel_add_upr").onclick = function() {
+        document.getElementById("add_uprach").classList.remove("show")
+        window.editingExercise = null
+    }
         let currentDayTrainings = []
         let currentDayTrainings_exercise = []
         let isediting = false
@@ -734,6 +756,7 @@
             data: dayID
         })
     });
+    
     document.getElementById("day-bnt-data").textContent = dayID
     const data3 = await res3.json();
     const traing_list = document.getElementById("traing_list")
