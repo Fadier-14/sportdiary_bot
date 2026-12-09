@@ -825,7 +825,7 @@
         for (let i3 = 0; i3 < data3.exercises_inf.length; i3++) {
             if (data3.traing_info[i].id_treing == data3.exercises_inf[i3].id_training) {
                 const span5 = document.createElement("span")
-                span5.textContent = data3.exercises_inf[i3].name + " " + data3.exercises_inf[i3].sets + "x" + data3.exercises_inf[i3].reps + "Желаемый вес:" + data3.exercises_inf[i3].weight_desired
+                span5.textContent = data3.exercises_inf[i3].name + " " + data3.exercises_inf[i3].sets + "x" + data3.exercises_inf[i3].reps + " " + "Желаемый вес:" + data3.exercises_inf[i3].weight_desired + " " +"кг"
                 treing.append(span5)
                 currentDayTrainings_exercise = data3.exercises_inf
             }}
