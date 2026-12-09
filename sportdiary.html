@@ -974,7 +974,7 @@ document.getElementById("upr_list").addEventListener("click", function(event) {
         for (o = 1; o <=100; o++) {
             const weight_desired_select = document.getElementById("weight_desired")
             const weight_desired_option = document.createElement("option")
-            weight_desired_option.textContent = 0
+            weight_desired_option.textContent = o
             weight_desired_select.append(weight_desired_option)
         }
         document.getElementById("add_u").onclick = function() {
