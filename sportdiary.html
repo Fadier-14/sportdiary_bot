@@ -645,7 +645,12 @@
     border: 1.5px solid #a78bfa;
     color: #c4b5fd;
 }
-
+.add_treing.noActive {
+    background: #2c2c2e;
+    color: #6b6b6f;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
     </style>
     
 </head>
@@ -709,7 +714,7 @@
             <div id="traing_list">
                 
             </div>
-            <button id="add_treing">Добавить тренировку</button>
+            <button id="add_treing" class="add_treing">Добавить тренировку</button>
             <button id="modal-closest">Закрыть</button>
         </div>
     </div>
@@ -1195,10 +1200,12 @@ document.getElementById("cancellation_exercise").onclick = function () {
             if (day_date_data.getTime() < today_date_data.getTime()) {
                 const button_add_treing = document.getElementById("add_treing")
                 button_add_treing.disabled = true
+                button_add_treing.classList.add("noActive")
             }
             else {
                 const button_add_treing = document.getElementById("add_treing")
                 button_add_treing.disabled = false
+                button_add_treing.classList.remove("noActive")
             }
 
         })
