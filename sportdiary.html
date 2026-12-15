@@ -640,6 +640,12 @@
     color: #ff453a;
 }
 
+.day-btn.today {
+    background: #1c1c1e;
+    border: 1.5px solid #a78bfa;
+    color: #c4b5fd;
+}
+
     </style>
     
 </head>
@@ -760,6 +766,7 @@
     </div>
     
     <script>
+        
         let selectedExercise = null
         document.getElementById("cancel_add_upr").onclick = function() {
         document.getElementById("add_uprach").classList.remove("show")
@@ -1056,11 +1063,13 @@ document.getElementById("cancellation_exercise").onclick = function () {
 }
         
         if (tg) {
+
             tg.ready();
             tr_show();
             tr_completed_show()
             const today_date = new Date().toLocaleDateString('sv-SE')
             day_btn_inf(today_date)
+            
             
 
 
@@ -1179,6 +1188,18 @@ document.getElementById("cancellation_exercise").onclick = function () {
             
             day_btn_inf(id_day)
             document.getElementById("add_tr").textContent = "Добавить тренировку" + " " + id_day
+            const today_date = new Date().toLocaleDateString('sv-SE')
+            const today_date_data = new Date(today_date)
+            const day_date = day.id
+            const day_date_data = new Date(day_date)
+            if (day_date_data.getTime() < today_date_data.getTime()) {
+                const button_add_treing = document.getElementById("add_treing")
+                button_add_treing.disabled = true
+            }
+            else {
+                const button_add_treing = document.getElementById("add_treing")
+                button_add_treing.disabled = false
+            }
 
         })
         document.getElementById("modal_saves").onclick = function() {
@@ -1360,20 +1381,28 @@ SendPass();
         }
 
         
-
+        const today_date = new Date().toLocaleDateString('sv-SE')
         for (let i = 1; i <= kolvo; i++) {
+            
+            const today_date_data = new Date(today_date)
             const button = document.createElement("button")
             const dayStr = String(i).padStart(2, "0")
             const monthStr = String(mounth_num).padStart(2, "0")
             button.textContent = i
             button.className = "day-btn";
             button.id = year + "-" + monthStr + "-" + dayStr
+            const button_data = new Date(button.id)
             const dot = document.createElement("span")
             dot.className = "dot";
             button.append(dot)
-
+            
+            if (today_date_data.getTime() === button_data.getTime()) {
+                button.classList.add("today")
+            }
         calendar.append(button);
         }
+        
+        
 
         }
         
