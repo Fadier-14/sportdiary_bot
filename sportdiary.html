@@ -651,6 +651,34 @@
     cursor: not-allowed;
     opacity: 0.6;
 }
+
+.cycle_treing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 15px;
+    color: #e5e5ea;
+}
+
+.cycle_treing input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #a78bfa;
+}
+
+.cycle_treing select {
+    background: #2c2c2e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+.cycle_treing select:disabled {
+    opacity: 0.5;
+}
     </style>
     
 </head>
@@ -734,8 +762,25 @@
             <span>Время</span>
             <input type="time" id="time_tr" placeholder="Время начала тренировки">
             <span>Упражнения</span>
-            <button type="button" id="add_upr">+ добавить упражнение</button>
             <div id="upr_list"></div>
+            <button type="button" id="add_upr">+ добавить упражнение</button>
+            <div class="cycle_treing" id="cycle_treing">
+                <input type="checkbox" id="repeat_treing">
+                <span>Повторить на</span>
+                <select id="kolvo_ned_cycle" disabled>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <span>недель</span>
+            </div>
             <button id="modal_saves">сохранить</button>
             <button id="modal-closest_add_treing">отмена</button>
         </div>
@@ -771,7 +816,10 @@
     </div>
     
     <script>
-        
+        document.getElementById("repeat_treing").addEventListener("change", function() {
+            const select = document.getElementById("kolvo_ned_cycle")
+            select.disabled = !this.checked
+        })
         let selectedExercise = null
         document.getElementById("cancel_add_upr").onclick = function() {
         document.getElementById("add_uprach").classList.remove("show")
@@ -1217,6 +1265,15 @@ document.getElementById("cancellation_exercise").onclick = function () {
             const exercises_train = []
             const list_upr = document.getElementById("upr_list")
             const exerciseDivs = document.querySelectorAll("#upr_list div")
+            const repeat_treing = document.getElementById("repeat_treing")
+            let kolvo_ned_cycle = 0
+            if (repeat_treing.checked) {
+                kolvo_ned_cycle = document.getElementById("kolvo_ned_cycle").value
+            }
+            else {
+                kolvo_ned_cycle = 0
+            }
+            
             exerciseDivs.forEach(div => {
                 const exercise = {
                     "name": div.dataset.name,
@@ -1240,7 +1297,8 @@ document.getElementById("cancellation_exercise").onclick = function () {
             name: name_train,
             time: time_train,
             data: date_train,
-            exercises: exercises_train
+            exercises: exercises_train,
+            weeks: kolvo_ned_cycle,
         })
     });
     const data = await res.json();
