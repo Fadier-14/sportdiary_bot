@@ -1974,6 +1974,22 @@ const urlParams = new URLSearchParams(window.location.search)
 const trainingId = urlParams.get('id')
 if (trainingId) {
     exercise_saves(trainingId)
+
+    document.getElementById("display_lobby1").style.visibility = "hidden";
+    document.getElementById("display_plan1").style.visibility = "hidden";
+    document.getElementById("display_stat1").style.visibility = "hidden";
+    document.getElementById("display_prof1").style.visibility = "hidden";
+    document.getElementById("display_result_saves").style.visibility = "visible";
+
+    
+    const oldActive = document.querySelector(".active-btn-floor");
+    if (oldActive) {
+        oldActive.classList.replace("active-btn-floor", "btn-floor");
+    }
+    document.getElementById("saves").classList.replace("btn-floor", "active-btn-floor");
+
+
+
 }
 async function simple_create(div3, type, sets, exercise_ID) {
     const span8 = document.createElement("span")
