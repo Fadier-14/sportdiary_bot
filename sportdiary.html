@@ -679,6 +679,169 @@
 .cycle_treing select:disabled {
     opacity: 0.5;
 }
+#exercise_weight {
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 15px;
+    color: #e5e5ea;
+
+}
+
+#exercise_weight select {
+    background: #2c2c2e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+#exercise_time {
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 15px;
+    color: #e5e5ea;
+}
+
+#exercise_time select {
+    background: #2c2c2e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+#type_exercise {
+    background: #2c2c2e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+#display_result_saves {
+    padding: 20px 16px 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.result_exercise {
+    background: linear-gradient(145deg, #1c1c1e 0%, #161618 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.result_exercise::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.4), transparent);
+}
+
+.result_exercise > span {
+    font-size: 17px;
+    font-weight: 600;
+    color: #c4b5fd;
+    letter-spacing: -0.2px;
+}
+
+.result_exercise > div:nth-child(2) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    color: #a1a1aa;
+    font-weight: 500;
+}
+
+.button_exercise {
+    background: #2c2c2e;
+    color: #a78bfa;
+    border: none;
+    border-radius: 12px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.button_exercise:active {
+    background: #3a3a3c;
+    transform: scale(0.94);
+}
+
+.result_exercise select {
+    background: #2c2c2e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 15px;
+    min-width: 68px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.result_exercise select:focus {
+    outline: none;
+    background: #3a3a3c;
+}
+
+.result_exercise > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-size: 14px;
+    color: #e5e5ea;
+    line-height: 1.4;
+}
+
+.result_exercise > div:last-child > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+}
+
+.spanSaves {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #4ade80;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
     </style>
     
 </head>
@@ -735,6 +898,7 @@
         <button class="btn-floor" id="plan">🏋️<br>План тренировок</button>
         <button class="btn-floor" id="stat">📊<br>Статистика</button>
         <button class="btn-floor" id="prof">👤<br>Профиль</button>
+        <button class="btn-floor" id="saves">📋<br>Запись</button>
     </div>
     <div class="modal" id="modal">
         <div class="modal-content modal-simple">
@@ -792,14 +956,38 @@
             <select id="podhod">
                 
             </select>
-            <span>Количество повторений</span>
-            <select id="povtor">
-
+            
+            
+            <span>Тип упражнения:</span>
+            <select id="type_exercise">
+                <option value="time">По времени</option>
+                <option value="weight">Весовое</option>
             </select>
-            <span>Желаемый вес в кг:</span>
-            <select id="weight_desired">
+            
+            <div id="exercise_weight">
+                <span>Количество повторений</span>
+                <select id="povtor">
+                
+                </select>
+                <span>Желаемый вес в кг:</span>
+                <select id="weight_desired">
 
-            </select>
+                </select>
+            </div>
+            <div id="exercise_time">
+                <span>Время упражнения:</span>
+                <div id="div_exercise_time">
+                    <select id="exercise_minut">
+
+                    </select>
+                    <span>минут</span>
+                    <select id="exercise_second">
+
+                    </select>
+                    <span>секунд</span>
+                </div>
+            </div>
+            
             <button id="add_u">Добавить</button>
             <button id="cancel_add_upr">Отмена</button>
         </div>
@@ -814,7 +1002,9 @@
         <button id="change_exercise">Изменить</button>
         <button id="cancellation_exercise">Отмена</button>
     </div>
-    
+    <div class="display_result_saves" id="display_result_saves">
+
+    </div>
     <script>
         document.getElementById("repeat_treing").addEventListener("change", function() {
             const select = document.getElementById("kolvo_ned_cycle")
@@ -1045,13 +1235,21 @@ document.getElementById("change_treing").onclick = async function change_treing(
             const edit_exercise = document.createElement("div")
             edit_exercise.className = "edit_exercises"
             const ex = training_exercise[i]
-            edit_exercise.textContent = ex.name + " " + ex.sets + "x" + ex.reps + ex.weight_desired
+            if (ex.type_exercise === "time") {
+                edit_exercise.textContent = ex.name + " " + "-" + " " + ex.sets + " " + "подход(-а)" + " " + "по" + " " + Math.floor(ex.duration_seconds / 60)  + " " + "м"  + " " + ex.duration_seconds % 60 + " " + "с"
+            }
+            if (ex.type_exercise === "weight") {
+                edit_exercise.textContent = ex.name + " " + "-" + " " + ex.sets + "x" + ex.reps + " " + ex.weight_desired + " " + "кг"
+            }
+            
             
             edit_exercise.dataset.name = ex.name
             edit_exercise.dataset.sets = ex.sets
             edit_exercise.dataset.reps = ex.reps
             edit_exercise.dataset.weight_desired = ex.weight_desired
+            edit_exercise.dataset.duration_seconds = ex.duration_seconds
             edit_exercise.dataset.id = ex.id
+            edit_exercise.dataset.type_exercise = ex.type_exercise
 
             document.getElementById("upr_list").append(edit_exercise)
         }
@@ -1107,6 +1305,10 @@ document.getElementById("change_exercise").onclick = async function () {
         document.getElementById("podhod").value = selectedExercise.dataset.sets
         document.getElementById("povtor").value = selectedExercise.dataset.reps
         document.getElementById("weight_desired").value = selectedExercise.dataset.weight_desired
+        document.getElementById("type_exercise").value = selectedExercise.dataset.type_exercise
+        document.getElementById("exercise_minut").value = Math.floor(selectedExercise.dataset.duration_seconds / 60)
+        document.getElementById("exercise_second").value = selectedExercise.dataset.duration_seconds % 60
+        exercise_type()
         document.getElementById("add_u").textContent = "Изменить"
         window.editingExercise = selectedExercise
     }
@@ -1116,12 +1318,13 @@ document.getElementById("cancellation_exercise").onclick = function () {
 }
         
         if (tg) {
-
+            
             tg.ready();
             tr_show();
             tr_completed_show()
             const today_date = new Date().toLocaleDateString('sv-SE')
             day_btn_inf(today_date)
+            check_save()
             
             
 
@@ -1151,11 +1354,30 @@ document.getElementById("cancellation_exercise").onclick = function () {
             weight_desired_option.textContent = o
             weight_desired_select.append(weight_desired_option)
         }
+        for (o = 1; o <=60; o++) {
+            const time_desired_minut = document.getElementById("exercise_minut")
+            const time_desired_second = document.getElementById("exercise_second")
+            const time_desired = document.createElement("option")
+            const time_desired2 = document.createElement("option")
+            time_desired.textContent = o
+            time_desired2.textContent = o
+            time_desired_minut.append(time_desired)
+            time_desired_second.append(time_desired2)
+        }
         document.getElementById("add_u").onclick = async function() {
             const name = document.getElementById("upr_name").value
     const sets = document.getElementById("podhod").value
     const reps = document.getElementById("povtor").value
-    const weight_desired = document.getElementById("weight_desired").value
+    const selected_exercise = document.getElementById("type_exercise").value
+    let weight_desired = ""
+    let duration_seconds = ""
+    if (selected_exercise === "time") {
+        duration_seconds = parseInt(document.getElementById("exercise_minut").value) * 60 + parseInt(document.getElementById("exercise_second").value)
+    }
+    if (selected_exercise === "weight") {
+        weight_desired = document.getElementById("weight_desired").value
+    }
+    
     
     if (!name) return;
 
@@ -1165,10 +1387,19 @@ document.getElementById("cancellation_exercise").onclick = function () {
         div.dataset.sets = sets
         div.dataset.reps = reps
         div.dataset.weight_desired = weight_desired
-        div.textContent = name + "-" + sets + "x" + reps
+        div.dataset.duration_seconds = duration_seconds
+        div.dataset.type_exercise = selected_exercise
+        if (selected_exercise === "time") {
+            div.textContent = name + " " + "-" + " " + sets + " " + "подход(-а)" + " " + "по" + " " + document.getElementById("exercise_minut").value + " " + "м"  + " " + document.getElementById("exercise_second").value + " " + "с"
+        }
+        if (selected_exercise === "weight") {
+            div.textContent = name + " " + "-"+ " " + sets + "x" + reps + " " + weight_desired + "кг"
+        }
+         
 
         if (isediting && div.dataset.id) {
-            await fetch(API + "/change_exercise", {
+            
+                await fetch(API + "/change_exercise", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({
@@ -1177,9 +1408,14 @@ document.getElementById("cancellation_exercise").onclick = function () {
                     name: name,
                     sets: sets,
                     reps: reps,
-                    weight_desired: weight_desired
+                    duration_seconds: duration_seconds,
+                    weight_desired: weight_desired,
+                    exercise_type: selected_exercise
                 })
-            });
+            })
+            
+            
+            ;
         }
 
         window.editingExercise = null
@@ -1189,8 +1425,16 @@ document.getElementById("cancellation_exercise").onclick = function () {
         list.dataset.name = name
         list.dataset.sets = sets
         list.dataset.reps = reps
+        list.dataset.type_exercise = selected_exercise
         list.dataset.weight_desired = weight_desired
-        list.textContent = name + "-" + sets + "x" + reps
+        list.dataset.duration_seconds = duration_seconds
+        if (selected_exercise === "time") {
+            list.textContent = name + " " + "-" + " " + sets + " " + "подход(-а)" + " " + "по" + " " + document.getElementById("exercise_minut").value + " " + "м"  + " " + document.getElementById("exercise_second").value + " " + "с"
+        }
+        if (selected_exercise === "weight") {
+            list.textContent = name + " " + "-"+ " " + sets + "x" + reps + " " + weight_desired + "кг"
+        }
+        
         document.getElementById("upr_list").append(list)
     }
 
@@ -1229,8 +1473,20 @@ document.getElementById("cancellation_exercise").onclick = function () {
             name_tr_select()
             
         })
-        
-        
+        function exercise_type() {
+            const selected_exercise = document.getElementById("type_exercise").value
+            if (selected_exercise === "time") {
+                document.getElementById("exercise_weight").style.visibility = "hidden"
+                document.getElementById("exercise_time").style.visibility = "visible"
+            }
+            if (selected_exercise === "weight") {
+                document.getElementById("exercise_weight").style.visibility = "visible"
+                document.getElementById("exercise_time").style.visibility = "hidden"
+            }
+        }
+        document.getElementById("type_exercise").addEventListener("change", function(){
+            exercise_type()
+        })
         const calendarContainer = document.querySelector(".calendar")
         calendarContainer.addEventListener("click", function(event){
             const day = event.target.closest(".day-btn")
@@ -1275,11 +1531,14 @@ document.getElementById("cancellation_exercise").onclick = function () {
             }
             
             exerciseDivs.forEach(div => {
+
                 const exercise = {
                     "name": div.dataset.name,
                     "sets": div.dataset.sets,
                     "reps": div.dataset.reps,
-                    "weight_desired": div.dataset.weight_desired
+                    "weight_desired": div.dataset.weight_desired,
+                    "duration_seconds": div.dataset.duration_seconds,
+                    "type_exercise": div.dataset.type_exercise
                 };
                 exercises_train.push(exercise)
             })
@@ -1337,7 +1596,8 @@ if (isediting) {
 
 
 SendPass();
-
+document.getElementById("exercise_weight").style.visibility = "hidden"
+document.getElementById("exercise_time").style.visibility = "hidden"
 
 }
         document.getElementById("modal-closest").onclick = function() {
@@ -1347,6 +1607,9 @@ SendPass();
         document.getElementById("modal-closest_add_treing").onclick = function() {
             modal_add_treing.classList.remove("show")
             document.getElementById("upr_list").innerHTML = ""
+            document.getElementById("exercise_weight").style.visibility = "hidden"
+            document.getElementById("exercise_time").style.visibility = "hidden"
+
         }
         const floorContainer = document.querySelector(".floor");
         floorContainer.addEventListener("click", function(event){
@@ -1502,8 +1765,391 @@ SendPass();
         }
         updateMounth()
         name_tr_select()
+        exercise_type()
         
+    async function exercise_saves(trainingId) {
+    const res8 = await fetch(API + "/exercise_saves", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            initData: tg.initData,
+            treing_id: trainingId
+        })
+    })
+    const data8 = await res8.json()
+    if (data8.ok) {
+        document.getElementById("display_result_saves").innerHTML = ""
+        const exercise_inf = data8.exercise_inf
+        const exercise_button_saves = document.createElement("button")
+            exercise_button_saves.className = "exercise_button_saves"
+            exercise_button_saves.textContent = "Сохранить"
+            exercise_button_saves.id = "save_results"
+            exercise_button_saves.addEventListener("click", async function() {
+                const saved_exercise = {}
+                if (check_filled()) {
+                    
+                    
+                    const selects = document.querySelectorAll("#display_result_saves select")
+                    for (const select of selects) {
+                        const key_exercise = `${select.dataset.id}_${select.dataset.set}_${select.dataset.field}_${select.dataset.mod}`
+                        
+                        let value = select.value
+
+                        if (select.dataset.field == "minut") {
+                            value = String(Number(value) * 60)
+                        }
+
+                        saved_exercise[key_exercise] = value
+                    }
+                    
+
+                }
+                else {
+                    showError()
+                    return
+                }
+                const res10 = await fetch(API + "/exercise_saves_2", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        initData: tg.initData,
+                        exercise_saves_inf: saved_exercise
+                    })
+                })
+                const data10 = await res10.json()
+                if (data10.ok) {
+                    document.getElementById("display_result_saves").innerHTML = ""
+                    showSaves()
+                }
+            })
+        for (let i = 0; i < exercise_inf.length ; i++) {
+            const result_exercise = document.createElement("div")
+            result_exercise.className = "result_exercise"
+            const div2 = document.createElement("div")
+            const i2 = exercise_inf[i].id
+            const span6 = document.createElement("span")
+            span6.textContent = exercise_inf[i].name
+            const span7 = document.createElement("span")
+            span7.textContent = "Запланировано:" + " " + exercise_inf[i].sets + " " + "подход(-а)"
+            const button_exercise = document.createElement("button")
+            button_exercise.textContent = "↓"
+            button_exercise.className = "button_exercise"
+            button_exercise.dataset.using = "0"
+            const type_exercise_saves = exercise_inf[i].exercise_type
+            const div3 = document.createElement("div")
+            
+
+            
+
+            button_exercise.addEventListener("click", function () {
+
+                if (button_exercise.dataset.using === "0") {
+                div3.innerHTML = ""
+                button_exercise.dataset.using = "1"
+                button_exercise.dataset.id = i2
+                button_exercise.dataset.field = "button"
+                button_exercise.textContent = "↑"
+                for (let i4 = 0; i4 <  Number(exercise_inf[i].sets); i4++) {
+
+                    if (type_exercise_saves === "time") {
+                        const div4 = document.createElement("div")
+                        const span14 = document.createElement("span")
+                        span14.textContent = i4 +  1 + " " + "подход"
+                        const select_time_minut_b = document.createElement("select")
+                        const span10_b = document.createElement("span")
+                        span10_b.textContent = "м"
+                        const select_time_second_b = document.createElement("select")
+                        const span11_b = document.createElement("span")
+                        span11_b.textContent = "с"
+
+                        select_time_minut_b.dataset.id = i2
+                        select_time_minut_b.dataset.set = i4 + 1
+                        select_time_minut_b.dataset.field = "minut"
+                        select_time_minut_b.dataset.mod = "one"
+                        select_time_second_b.dataset.id = i2
+                        select_time_second_b.dataset.set = i4 + 1
+                        select_time_second_b.dataset.field = "second"
+                        select_time_second_b.dataset.mod = "one"
+                        for (let o = 1; o <=60; o++) {
+            
+                        const time_desired_exercise = document.createElement("option")
+                        const time_desired_exercise2 = document.createElement("option")
+                        time_desired_exercise.textContent = o
+                        time_desired_exercise2.textContent = o
+                        select_time_minut_b.append(time_desired_exercise)
+                        select_time_second_b.append(time_desired_exercise2)
+                        }
+                        
+                        div4.append(span14)
+                        div4.append(select_time_minut_b)
+                        div4.append(span10_b)
+                        div4.append(select_time_second_b)
+                        div4.append(span11_b)
+                        div3.append(div4)
+                    }
+                    else {
+                        const div4 = document.createElement("div")
+                        const span14 = document.createElement("span")
+                        span14.textContent = i4 +  1 + " " + "подход"
+                        const select_weight = document.createElement("select")
+                        const span10_b = document.createElement("span")
+                        span10_b.textContent = "кг"
+                        const select_reps = document.createElement("select")
+                        const span11_b = document.createElement("span")
+                        span11_b.textContent = "повторений"
+                        select_weight.dataset.id = i2
+                        select_weight.dataset.set = i4 + 1
+                        select_weight.dataset.field = "weight"
+                        select_weight.dataset.mod = "one"
+                        select_reps.dataset.id = i2
+                        select_reps.dataset.set = i4 + 1
+                        select_reps.dataset.field = "reps"
+                        select_reps.dataset.mod = "one"
+
+                        for (let o = 1; o <=100; o++) {
+            
+                        const weight_desired_exercise = document.createElement("option")
+                        const reps_desired_exercise2 = document.createElement("option")
+                        weight_desired_exercise.textContent = o
+                        reps_desired_exercise2.textContent = o
+                        select_weight.append(weight_desired_exercise)
+                        select_reps.append(reps_desired_exercise2)
+                        }
+
+                        div4.append(span14)
+                        div4.append(select_weight)
+                        div4.append(span10_b)
+                        div4.append(select_reps)
+                        div4.append(span11_b)
+                        div3.append(div4)
+
+                    }
+                    
+                }
+                }
+                else {
+
+                    div3.innerHTML = ""
+                button_exercise.dataset.using = "0"
+                button_exercise.textContent = "↓"
+                simple_create(div3, type_exercise_saves, exercise_inf[i].sets, i)
+                }
+
+                const key_b = `${button_exercise.dataset.id}_${button_exercise.dataset.field}`
+
+        let saved_b = JSON.parse(localStorage.getItem("button_state")) || {}
+
+        saved_b[key_b] = button_exercise.dataset.using
+
+        localStorage.setItem("button_state", JSON.stringify(saved_b))
+
+
+            }
+            
         
+        )
+            simple_create(div3, type_exercise_saves, exercise_inf[i].sets, i2)
+            
+            div2.append(span7)
+                div2.append(button_exercise)
+            result_exercise.append(span6)
+                result_exercise.append(div2)
+                result_exercise.append(div3)
+            document.getElementById("display_result_saves").append(result_exercise)
+        }
+    }
+    localStorage_read()
+}
+const urlParams = new URLSearchParams(window.location.search)
+const trainingId = urlParams.get('id')
+if (trainingId) {
+    exercise_saves(trainingId)
+}
+async function simple_create(div3, type, sets, exercise_ID) {
+    const span8 = document.createElement("span")
+            span8.textContent = sets + " " + "подход(-а)"
+            const span9 = document.createElement("span")
+            span9.textContent = "по"
+            
+            if (type === "time") {
+                
+                const select_time_minut = document.createElement("select")
+                const span10 = document.createElement("span")
+                span10.textContent = "м"
+                const select_time_second = document.createElement("select")
+                const span11 = document.createElement("span")
+                span11.textContent = "с"
+                select_time_minut.dataset.id = exercise_ID
+                select_time_minut.dataset.set = sets
+                select_time_minut.dataset.field = "minut"
+                select_time_minut.dataset.mod = "all"
+                select_time_second.dataset.id = exercise_ID
+                select_time_second.dataset.set = sets
+                select_time_second.dataset.field = "second"
+                select_time_second.dataset.mod = "all"
+                
+                for (let o = 1; o <=60; o++) {
+            
+                    const time_desired_exercise = document.createElement("option")
+                    const time_desired_exercise2 = document.createElement("option")
+                    time_desired_exercise.textContent = o
+                    time_desired_exercise2.textContent = o
+                    select_time_minut.append(time_desired_exercise)
+                    select_time_second.append(time_desired_exercise2)
+                }
+                
+                div3.append(span8)
+                div3.append(span9)
+                div3.append(select_time_minut)
+                div3.append(span10)
+                div3.append(select_time_second)
+                div3.append(span11)
+                
+            }
+            else {
+                const select_weight = document.createElement("select")
+                const span12 = document.createElement("span")
+                span12.textContent = "кг"
+                const span13 = document.createElement("span")
+                span13.textContent = "×"
+                const select_reps = document.createElement("select")
+                select_weight.dataset.id = exercise_ID
+                select_weight.dataset.set = sets
+                select_weight.dataset.field = "weight"
+                select_weight.dataset.mod = "all"
+                select_reps.dataset.id = exercise_ID
+                select_reps.dataset.set = sets
+                select_reps.dataset.field = "reps"
+                select_reps.dataset.mod = "all"
+                for (let o = 1; o <= 100; o++) {
+            
+                    const povtor_option = document.createElement("option")
+                    const weight_option = document.createElement("option")
+                    povtor_option.textContent = o
+                    weight_option.textContent = o
+
+                    select_weight.append(weight_option)
+                    select_reps.append(povtor_option)
+                }
+                
+                div3.append(span8)
+                div3.append(span9)
+                div3.append(select_weight)
+                div3.append(span12)
+                div3.append(select_reps)
+                div3.append(span13)
+                
+            }
+    
+    
+}
+
+async function check_save() {
+    document.getElementById("display_result_saves").innerHTML = ""
+    const res9 = await fetch(API + "/check_save", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            initData: tg.initData
+        })
+    })
+    const data9 = await res9.json()
+    if (data9.ok) {
+        if (data9.saves_inf.is_recording === 1) {
+            exercise_saves(data9.saves_inf.training_id)
+        }
+    }
+    
+}
+const display_result_saves_Container = document.getElementById("display_result_saves")
+display_result_saves_Container.addEventListener("change", async function (event) {
+    const change_element = event.target
+    if (change_element.tagName !== "SELECT") return
+
+
+
+    const key = `${change_element.dataset.id}_${change_element.dataset.set}_${change_element.dataset.field}_${change_element.dataset.mod}`
+
+    let saved = JSON.parse(localStorage.getItem("change_element")) || {}
+
+    saved[key] = change_element.value
+
+    localStorage.setItem("change_element", JSON.stringify(saved))
+})
+
+async function localStorage_read() {
+
+    const saved_b = JSON.parse(localStorage.getItem("button_state")) || {}
+
+    for (const key_b in saved_b) {
+        const state = saved_b[key_b]
+        const button_id = key_b.split("_")[0]
+        const button_field = key_b.split("_")[1]
+
+        const select_button = document.querySelector(`[data-id="${button_id}"][data-field="${button_field}"]`)
+
+        select_button.dataset.using = state
+        if (select_button && state == "1") {
+            select_button.click()
+        }
+    }
+
+    const saved = JSON.parse(localStorage.getItem("change_element")) || {}
+
+    for (const key in saved) {
+        const value = saved[key]
+
+        const element_dataset_id = key.split("_")[0]
+        const element_dataset_set = key.split("_")[1]
+        const element_dataset_field = key.split("_")[2]
+        const element_dataset_mod = key.split("_")[3]
+
+        const select = document.querySelector(`[data-id="${element_dataset_id}"][data-set="${element_dataset_set}"][data-field="${element_dataset_field}"][data-mod="${element_dataset_mod}"]`)
+
+        select.value = value
+    }
+
+}
+
+async function check_filled() {
+    const selects = document.querySelectorAll("#display_result_saves select")
+
+    for (const select of selects) {
+        if (!select.value)  {return false}
+    }
+    return true
+}
+
+function showError() {
+    const errorSpan = document.createElement("span");
+    errorSpan.textContent = "Заполни все поля!";
+    errorSpan.style.color = "#ff453a";
+    errorSpan.style.fontSize = "14px";
+    errorSpan.style.display = "block";
+    errorSpan.style.marginBottom = "8px";
+    errorSpan.style.textAlign = "center";
+
+    const saveButton = document.getElementById("save_results"); 
+    saveButton.parentElement.insertBefore(errorSpan, saveButton);
+
+    setTimeout(() => {
+        errorSpan.remove();
+    }, 3000);
+}
+
+function showSaves() {
+    const savesSpan = document.createElement("span");
+    savesSpan.textContent = "Результаты успешно сохранены!";
+    savesSpan.style.color = "#4ade80";
+    savesSpan.className = "savesSpan"
+    document.getElementById("display_result_saves").append(savesSpan)
+    
+
+    setTimeout(() => {
+        savesSpan.remove();
+    }, 3000);
+}
+
     </script>
     
 </body>
