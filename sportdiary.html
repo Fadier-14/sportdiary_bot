@@ -916,7 +916,7 @@ document.getElementById("cancellation_exercise").onclick = function () {
             weight_desired_option.textContent = o
             weight_desired_select.append(weight_desired_option)
         }
-        for (o = 1; o <=60; o++) {
+        for (o = 0; o <=60; o++) {
             const time_desired_minut = document.getElementById("exercise_minut")
             const time_desired_second = document.getElementById("exercise_second")
             const time_desired = document.createElement("option")
@@ -1444,7 +1444,7 @@ document.getElementById("exercise_time").style.visibility = "hidden"
                         select_time_second_b.dataset.set = i4 + 1
                         select_time_second_b.dataset.field = "second"
                         select_time_second_b.dataset.mod = "one"
-                        for (let o = 1; o <=60; o++) {
+                        for (let o = 0; o <=60; o++) {
             
                         const time_desired_exercise = document.createElement("option")
                         const time_desired_exercise2 = document.createElement("option")
@@ -1578,7 +1578,7 @@ async function simple_create(div3, type, sets, exercise_ID) {
                 select_time_second.dataset.field = "second"
                 select_time_second.dataset.mod = "all"
                 
-                for (let o = 1; o <=60; o++) {
+                for (let o = 0; o <=60; o++) {
             
                     const time_desired_exercise = document.createElement("option")
                     const time_desired_exercise2 = document.createElement("option")
